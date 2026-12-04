@@ -1,0 +1,12 @@
+@import "tailwindcss";
+
+@theme{
+    --color-ink: #0B0B10;
+    --color-paper: #F7F6FB;
+    --color-violet: #783Aff;
+    --color-blue: #4263ff;
+    --color-pink: #FF72c6;
+    --color-lavendar: #D9caff;
+    --color-muted: #585568;
+    --font-sans: "Space Grotesk", sans-serif;
+}
