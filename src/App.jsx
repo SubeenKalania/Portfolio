@@ -1,7 +1,9 @@
 function App(){
   return(
     <>
-    <p className="text-black size-9 font-sans ">Hi ther this is a new project</p>
+    <div className="min-h-screen bg-ink text-paper">
+
+    </div>
     </>
   )
 }
