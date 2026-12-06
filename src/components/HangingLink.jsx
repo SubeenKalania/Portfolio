@@ -99,14 +99,17 @@ function HangingLink({ link, index }) {
           strokeWidth="1.2"
         />
       </svg>
-      <span className={`relative p-2 ${isActive ? "text-pink" : ""}`}>
+            <span
+        className={`relative flex h-14 w-14 items-center justify-center ${
+          isActive ? "text-pink" : ""
+        }`}
+      >
         {isActive && (
           <span className="here absolute inset-0 rounded-full border-2 border-pink shadow-[0_0_14px_#FF72C6,inset_0_0_10px_#FF72C6]" />
         )}
         <link.icon
-          style={{
-            filter: `drop-shadow(0 0 4px ${glow}) drop-shadow(0 0 10px ${glow}) drop-shadow(0 0 18px ${glow})`,
-          }}
+          className="icon-glow h-8 w-8"
+          style={{ "--glow": glow }}
         />
       </span>
       <span className={`${tipBase} ${isActive ? tipActive : tipIdle}`}>{link.name}</span>

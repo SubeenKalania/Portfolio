@@ -229,3 +229,20 @@
 @media (prefers-reduced-motion: reduce) {
   .portal { display: none; }
 }
+
+.icon-glow {
+  filter: drop-shadow(0 0 4px var(--glow)) drop-shadow(0 0 10px var(--glow));
+  transition: filter 0.2s;
+}
+
+.group[aria-current="page"] .icon-glow {
+  filter: drop-shadow(0 0 6px var(--glow)) drop-shadow(0 0 18px var(--glow));
+}
+
+.group:hover .icon-glow,
+.group:focus-visible .icon-glow {
+  filter:
+    drop-shadow(0 0 8px var(--glow))
+    drop-shadow(0 0 20px var(--glow))
+    drop-shadow(0 0 36px var(--glow));
+}
