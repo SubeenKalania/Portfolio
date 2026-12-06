@@ -1,11 +1,12 @@
+import Navbar from "./components/Navbar";
 function App(){
-  return(
+  return (
     <>
-    <div className="min-h-screen bg-ink text-paper">
-
-    </div>
+      <div className="min-h-screen bg-ink text-paper">
+        <Navbar />
+      </div>
     </>
-  )
+  );
 }
 
 export default App;
