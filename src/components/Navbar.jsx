@@ -15,7 +15,7 @@ const navlinks = [
 
 function Navbar() {
   return (
-    <nav className="flex justify-between text-paper">
+    <nav className="flex justify-between text-paper z-20">
       <p
         className="p-6"
         style={{ filter: `drop-shadow(0 0 4px #FF72C6) drop-shadow(0 0 18px #FF72C6)` }}
