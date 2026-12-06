@@ -10,3 +10,66 @@
     --color-muted: #585568;
     --font-sans: "Space Grotesk", sans-serif;
 }
+
+
+@keyframes breeze {
+  from { rotate: -1.4deg; }
+  to { rotate: 1.4deg; }
+}
+
+@keyframes here {
+  from { scale: 1; opacity: 0.55; }
+  to { scale: 1.18; opacity: 1; }
+}
+
+.breeze {
+  animation: breeze var(--breeze-time) ease-in-out var(--breeze-delay) infinite alternate;
+}
+
+.here {
+  animation: here 1.8s ease-in-out infinite alternate;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .breeze, .here, .firefly { animation: none; }
+}
+
+
+@keyframes drift {
+  0% { translate: 0 0; }
+  35% { translate: 40px -55px; }
+  70% { translate: -35px -20px; }
+  100% { translate: 25px 45px; }
+}
+
+@keyframes faint {
+  from { opacity: 0.08; }
+  to { opacity: 0.3; }
+}
+
+.firefly {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  opacity: 0.3;
+  animation:
+    drift 11s ease-in-out infinite alternate,
+    faint 2.8s ease-in-out infinite alternate;
+}
+
+@keyframes trail {
+  from { opacity: 0.9; transform: scale(1); }
+  to { opacity: 0; transform: scale(0.1) translateY(14px); }
+}
+
+.spark-trail {
+  position: fixed;
+  width: 7px;
+  height: 7px;
+  margin: -4px;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 40;
+  animation: trail 0.6s ease-out forwards;
+}
