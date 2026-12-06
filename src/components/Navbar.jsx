@@ -1,6 +1,6 @@
 import { FaHome, FaGithub, FaBriefcase, FaRoute, FaLinkedin, FaEnvelope, FaFileAlt } from "react-icons/fa";
 import { SiLeetcode } from "react-icons/si";
-import Hanginglink from "./Hanginglink";
+import HangingLink from "./HangingLink";
 
 const navlinks = [
   { name: "Home", to: "/", icon: FaHome, length: 90, color: "#FF72C6" },
