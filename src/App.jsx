@@ -5,13 +5,15 @@ import Work from "./pages/Work";
 import Journey from "./pages/Journey";
 import Fireflies from "./components/Firefiles";
 import Trail from "./components/Trail";
+import Portal from "./components/Portal";
 
 function App() {
   return (
     <BrowserRouter>
-      <div className="min-h-screen bg-ink text-paper isolate">
-        <Trail></Trail>
-        <Fireflies></Fireflies>
+      <div className="sky min-h-screen bg-ink text-paper isolate">
+        <Trail />
+        <Portal />
+        <Fireflies />
         <Navbar />
         <Routes>
           <Route path="/" element={<Home />} />
