@@ -24,7 +24,7 @@ function Navbar() {
       </p>
       <div className="flex items-start gap-10 px-10 pb-11">
         {navlinks.map((link) => (
-          <Hanginglink key={link.name} link={link} />
+          <HangingLink key={link.name} link={link} />
         ))}
       </div>
     </nav>
