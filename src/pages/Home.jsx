@@ -1,4 +1,4 @@
-import { useState, useRef } from "react";
+import { useState, useRef, useEffect } from "react";
 import { Link } from "react-router";
 import { ResumeIcon } from "../components/icons";
 import SkillsWheel from "../components/SkillsWheel";
@@ -14,6 +14,18 @@ const facts = [
 
 const spots = [[40, 22], [93, 34], [4, 66], [55, 76], [70, 20], [30, 84]];
 
+const tileColors = ["#783AFF", "#4263FF", "#FF72C6", "#D9CAFF"];
+const sparkColors = ["#FF72C6", "#783AFF", "#4263FF", "#D9CAFF"];
+
+const burstSparks = Array.from({ length: 14 }, (item, i) => {
+  const angle = (i / 14) * Math.PI * 2;
+  const radius = 50 + (i % 3) * 14;
+  return {
+    dx: Math.cos(angle) * radius,
+    dy: Math.sin(angle) * radius,
+    color: sparkColors[i % 4],
+  };
+});
 
 const headline = [
   { word: "Hi," },
@@ -34,51 +46,139 @@ const centerOf = (rect) => ({
   y: rect.top + rect.height / 2,
 });
 
+const prefersCalm = () =>
+  window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
 function Home() {
   const [caught, setCaught] = useState([]);
   const [flyers, setFlyers] = useState([]);
+  const [leaving, setLeaving] = useState(false);
+  const [burst, setBurst] = useState(null);
+
   const jarRef = useRef(null);
+  const layerRef = useRef(null);
+  const caughtRef = useRef([]);
+  const jarTimer = useRef(null);
+  const timers = useRef([]);
+
+  caughtRef.current = caught;
+
+  const wait = (fn, ms) => {
+    timers.current.push(setTimeout(fn, ms));
+  };
+
+  useEffect(() => {
+    return () => {
+      clearTimeout(jarTimer.current);
+      timers.current.forEach((timer) => clearTimeout(timer));
+    };
+  }, []);
 
   const isGone = (i) =>
-    caught.includes(i) || flyers.some((flyer) => flyer.id === i);
+    caught.includes(i) || flyers.some((flyer) => flyer.id === i && !flyer.ret);
+
+  const scatter = (ids) => {
+    const jar = centerOf(jarRef.current.getBoundingClientRect());
+    const layer = layerRef.current.getBoundingClientRect();
+
+    setBurst({ id: Date.now(), x: jar.x, y: jar.y });
+    setCaught([]);
+    setFlyers(ids.map((id) => ({ id, x: jar.x, y: jar.y, ms: 0.01, ret: false })));
+
+    wait(() => {
+      setFlyers((current) =>
+        current.map((flyer) => {
+          const n = ids.indexOf(flyer.id);
+          if (n < 0) return flyer;
+          const angle = (n / ids.length) * Math.PI * 2 - Math.PI / 2;
+          return {
+            ...flyer,
+            x: jar.x + Math.cos(angle) * 110,
+            y: jar.y + Math.sin(angle) * 110 - 40,
+            ms: 0.5,
+          };
+        })
+      );
+    }, 60);
+
+    wait(() => {
+      setFlyers((current) =>
+        current.map((flyer) =>
+          ids.includes(flyer.id)
+            ? {
+                ...flyer,
+                x: layer.left + (spots[flyer.id][0] / 100) * layer.width + 22,
+                y: layer.top + (spots[flyer.id][1] / 100) * layer.height + 22,
+                ms: 1.2,
+              }
+            : flyer
+        )
+      );
+    }, 650);
+
+    wait(() => {
+      setFlyers((current) =>
+        current.map((flyer) =>
+          ids.includes(flyer.id) ? { ...flyer, ret: true, ms: 0.9 } : flyer
+        )
+      );
+    }, 1800);
+
+    wait(() => setBurst(null), 900);
+    wait(() => {
+      setFlyers((current) => current.filter((flyer) => !ids.includes(flyer.id)));
+    }, 2800);
+  };
+
+  const release = () => {
+    const ids = caughtRef.current;
+    if (!ids.length) return;
+
+    if (prefersCalm()) {
+      setCaught([]);
+      setFlyers([]);
+      return;
+    }
+
+    setLeaving(true);
+    wait(() => {
+      setLeaving(false);
+      scatter(ids);
+    }, 450);
+  };
 
   const land = (i) => {
     setCaught((current) => (current.includes(i) ? current : [...current, i]));
     setFlyers((current) => current.filter((flyer) => flyer.id !== i));
+    clearTimeout(jarTimer.current);
+    jarTimer.current = setTimeout(release, 10000);
   };
 
   const handleCatch = (i, event) => {
     const from = event.currentTarget.getBoundingClientRect();
     const to = jarRef.current.getBoundingClientRect();
 
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    if (prefersCalm()) {
       land(i);
       return;
     }
 
     setFlyers((current) => [...current, { id: i, ...centerOf(from) }]);
-    setTimeout(() => {
+    wait(() => {
       setFlyers((current) =>
         current.map((flyer) =>
           flyer.id === i ? { id: i, ...centerOf(to) } : flyer
         )
       );
     }, 40);
-    setTimeout(() => land(i), 1180);
+    wait(() => land(i), 1180);
   };
 
-  const handleReset = () => {
-    setCaught([]);
-    setFlyers([]);
-  };
-
-  const fact = caught.length
-    ? facts[caught[caught.length - 1]]
-    : "Catch a firefly to learn something about me.";
+  const fact = caught.length ? facts[caught[caught.length - 1]] : null;
 
   return (
     <>
-      <section className="hgrid px-10 py-10 lg:px-16">
+      <section className="hgrid px-10 pb-72 pt-10 lg:px-16">
         <h1 className="head m-0 text-[clamp(34px,4.7vw,70px)] font-light leading-[1.1] tracking-[-0.02em]">
           {headline.map((item, i) => (
             <span
@@ -112,8 +212,7 @@ function Home() {
         </div>
       </section>
 
-
-      <div className="pointer-events-none fixed inset-0 z-30">
+      <div ref={layerRef} className="pointer-events-none fixed inset-0 z-30">
         {spots.map((spot, i) =>
           isGone(i) ? null : (
             <button
@@ -133,17 +232,48 @@ function Home() {
           key={flyer.id}
           aria-hidden="true"
           className="flyer"
-          style={{ left: flyer.x, top: flyer.y }}
+          style={{
+            left: flyer.x,
+            top: flyer.y,
+            opacity: flyer.ret ? 0 : 1,
+            transitionDuration: flyer.ms ? `${flyer.ms}s` : undefined,
+          }}
         />
       ))}
 
+      {burst &&
+        burstSparks.map((spark, i) => (
+          <span
+            key={`${burst.id}-${i}`}
+            aria-hidden="true"
+            className="burst-spark"
+            style={{
+              left: burst.x,
+              top: burst.y,
+              "--dx": `${spark.dx}px`,
+              "--dy": `${spark.dy}px`,
+              background: spark.color,
+              boxShadow: `0 0 10px 3px ${spark.color}`,
+            }}
+          />
+        ))}
+
       <div className="fixed bottom-4 right-4 z-20 flex max-w-[240px] flex-col items-end gap-2">
-        <p
-          aria-live="polite"
-          className="m-0 rounded-[10px] border border-blue bg-[#12121A] px-3 py-2.5 text-sm leading-normal text-lavender shadow-[0_0_18px_rgba(66,99,255,0.5)]"
-        >
-          {fact}
-        </p>
+        <div aria-live="polite" className="flex flex-col items-end">
+          {fact ? (
+            <p
+              key={caught.length}
+              className={`tile${leaving ? " out" : ""}`}
+              style={{ "--k": tileColors[caught.length % 4] }}
+            >
+              {fact}
+            </p>
+          ) : (
+            <p className="prompt m-0 text-right font-mono text-[13px] leading-normal text-lavender">
+              Catch a firefly to learn something about me.
+            </p>
+          )}
+        </div>
 
         <div className="flex flex-col items-center">
           <div
@@ -171,14 +301,6 @@ function Home() {
           </div>
           <span className="mt-1.5 font-mono text-[13px]">{caught.length} / 6</span>
         </div>
-
-        <button
-          type="button"
-          onClick={handleReset}
-          className="min-h-11 rounded-lg border border-lavender bg-ink px-3.5 text-paper"
-        >
-          Empty jar
-        </button>
       </div>
     </>
   );
