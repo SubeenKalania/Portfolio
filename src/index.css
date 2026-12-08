@@ -412,9 +412,13 @@
   flex-direction: column;
   align-items: center;
   gap: 20px;
+  transform: perspective(1100px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  transform-style: preserve-3d;
+  transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
 .fw {
+  transform-style: preserve-3d;
   position: relative;
   width: var(--S);
   aspect-ratio: 1;
@@ -428,6 +432,7 @@
   height: 100%;
   overflow: visible;
   filter: drop-shadow(0 0 6px #783aff);
+  transform: translateZ(-30px);
 }
 
 @property --w {
@@ -522,8 +527,6 @@
   font: 500 11px "JetBrains Mono", monospace;
   letter-spacing: 0.1em;
   box-shadow: 0 0 14px var(--k), inset 0 0 10px rgba(0, 0, 0, 0.4);
-  animation: carin 0.8s cubic-bezier(0.2, 1.4, 0.4, 1) backwards;
-  animation-delay: calc(var(--i) * 0.07s + 2s);
   transition: background-color 0.25s, color 0.25s, box-shadow 0.25s, scale 0.25s;
 }
 .car:hover {
@@ -531,11 +534,6 @@
   color: #0b0b10;
   box-shadow: 0 0 30px var(--k), 0 0 60px var(--k);
   scale: 1.15;
-}
-
-@keyframes carin {
-  from { opacity: 0; scale: 0.2; }
-  to { opacity: 1; scale: 1; }
 }
 
 .fw:hover .wheel,
@@ -563,7 +561,70 @@
   pointer-events: none;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .wheel, .car, .bulb { animation: none; }
+
+@keyframes wb0 { from { --b: 0deg; } to { --b: 360deg; } }
+@keyframes wb1 { from { --b: 0deg; } to { --b: 360deg; } }
+@keyframes carin0 { from { opacity: 0; scale: 0.2; } to { opacity: 1; scale: 1; } }
+@keyframes carin1 { from { opacity: 0; scale: 0.2; } to { opacity: 1; scale: 1; } }
+
+.wheel.wb0 { animation: spinw 70s linear infinite, wb0 1.1s cubic-bezier(0.3, 0.1, 0.2, 1); }
+.wheel.wb1 { animation: spinw 70s linear infinite, wb1 1.1s cubic-bezier(0.3, 0.1, 0.2, 1); }
+
+.car.ci0 {
+  animation: carin0 0.8s cubic-bezier(0.2, 1.4, 0.4, 1) backwards;
+  animation-delay: calc(var(--i) * 0.07s + 0.2s);
+}
+.car.ci1 {
+  animation: carin1 0.8s cubic-bezier(0.2, 1.4, 0.4, 1) backwards;
+  animation-delay: calc(var(--i) * 0.07s + 0.2s);
+}
+.car.first { animation-delay: calc(var(--i) * 0.07s + 2s); }
+
+.read {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  min-height: 120px;
 }
 
+.hint {
+  margin: 0;
+  font: 500 12px "JetBrains Mono", monospace;
+  letter-spacing: 0.08em;
+  color: #d9caff;
+  opacity: 0.7;
+}
+
+.cats {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  max-width: 560px;
+}
+
+.cat {
+  padding: 8px 16px;
+  border-radius: 999px;
+  border: 1px solid var(--k);
+  background: rgba(18, 18, 26, 0.8);
+  color: #f7f6fb;
+  font: 500 12px "JetBrains Mono", monospace;
+  letter-spacing: 0.1em;
+  cursor: pointer;
+  box-shadow: 0 0 12px var(--k);
+  transition: background-color 0.25s, color 0.25s, box-shadow 0.25s, transform 0.25s;
+}
+.cat:hover { transform: translateY(-3px); box-shadow: 0 0 26px var(--k); }
+.cat[aria-current="true"] {
+  background: var(--k);
+  color: #0b0b10;
+  box-shadow: 0 0 30px var(--k), 0 0 60px var(--k);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wheel, .wheel.wb0, .wheel.wb1, .car, .car.ci0, .car.ci1, .bulb { animation: none; }
+  .cat { transition: none; }
+  .ferris { transform: none !important; transition: none; }
+}
