@@ -2,6 +2,7 @@ import { useState, useRef, useEffect } from "react";
 import { Link } from "react-router";
 import { ResumeIcon } from "../components/icons";
 import SkillsWheel from "../components/SkillsWheel";
+import Polaroid from "../components/Polaroid";
 
 const facts = [
   "I am Founder and Product Engineer at Nyvian.",
@@ -39,6 +40,30 @@ const headline = [
   { word: "building" },
   { word: "AI", highlight: true },
   { word: "products.", highlight: true },
+];
+
+const shipped = [
+  {
+    title: "Seeker VR",
+    text: "[YOUR WORDS]",
+    meta: "[PLATFORM] [STORE LINK]",
+    shot: "SEEKER VR IMAGE",
+    color: "#4263FF",
+  },
+  {
+    title: "Road Ready VR",
+    text: "A Fake Souls title on Meta Quest. I work across UI and UX, interactive features and creative direction.",
+    meta: "[STORE LINK]",
+    shot: "GAMEPLAY IMAGE",
+    color: "#FF72C6",
+  },
+  {
+    title: "Still Alive VR",
+    text: "[YOUR WORDS]",
+    meta: "[PLATFORM] [STORE LINK]",
+    shot: "STILL ALIVE VR IMAGE",
+    color: "#783AFF",
+  },
 ];
 
 const centerOf = (rect) => ({
@@ -209,6 +234,31 @@ function Home() {
             <ResumeIcon className="h-5 w-5" />
             Resume [ADD PDF]
           </button>
+        </div>
+      </section>
+
+      <section className="flex flex-col gap-14 px-10 pb-40 lg:px-16">
+        <h2 className="m-0 text-[34px] font-normal text-pink">Shipped work</h2>
+        <div className="relative grid grid-cols-1 items-start gap-y-10 md:grid-cols-3">
+          <svg
+            className="rope hidden md:block"
+            viewBox="0 0 1000 120"
+            preserveAspectRatio="none"
+            aria-hidden="true"
+          >
+            <path d="M0 30C80 30 90 70 166.7 70C300 70 360 36 500 36C650 36 700 76 833.3 76C920 76 940 30 1000 30" />
+          </svg>
+          {shipped.map((item, i) => (
+            <Polaroid
+              key={item.title}
+              title={item.title}
+              text={item.text}
+              meta={item.meta}
+              shot={item.shot}
+              color={item.color}
+              index={i}
+            />
+          ))}
         </div>
       </section>
 
