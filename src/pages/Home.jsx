@@ -3,6 +3,9 @@ import { Link } from "react-router";
 import { ResumeIcon } from "../components/icons";
 import SkillsWheel from "../components/SkillsWheel";
 import Polaroid from "../components/Polaroid";
+import seekerImg from "../assets/games/seeker-vr.jpg";
+import roadReadyImg from "../assets/games/road-ready-vr.jpg";
+import stillAliveImg from "../assets/games/still-alive-vr.jpg";
 
 const facts = [
   "I am Founder and Product Engineer at Nyvian.",
@@ -45,23 +48,26 @@ const headline = [
 const shipped = [
   {
     title: "Seeker VR",
-    text: "[YOUR WORDS]",
-    meta: "[PLATFORM] [STORE LINK]",
-    shot: "SEEKER VR IMAGE",
+    text: "A whimsical VR fitness game where you dodge, punch, move and collect in a magical endless runner.",
+    meta: "META QUEST / VR FITNESS",
+    link: "https://www.meta.com/en-gb/experiences/seeker-vr/9573347289433152/",
+    image: seekerImg,
     color: "#4263FF",
   },
   {
     title: "Road Ready VR",
-    text: "A Fake Souls title on Meta Quest. I work across UI and UX, interactive features and creative direction.",
-    meta: "[STORE LINK]",
-    shot: "GAMEPLAY IMAGE",
+    text: "A VR driving simulator for beginner and anxious drivers. I work across UI and UX, interactive features and creative direction.",
+    meta: "META QUEST / VERSION 2.5",
+    link: "https://vr.meta.me/s/1Q2hxxseqsEP2EE",
+    image: roadReadyImg,
     color: "#FF72C6",
   },
   {
     title: "Still Alive VR",
-    text: "[YOUR WORDS]",
-    meta: "[PLATFORM] [STORE LINK]",
-    shot: "STILL ALIVE VR IMAGE",
+    text: "A VR arcade zombie shooter with four modes and three maps. You are a lone survivor rescuing captives and holding out.",
+    meta: "META QUEST 2 / 3 / PRO",
+    link: "https://www.meta.com/experiences/still-alive/7058912284199331/",
+    image: stillAliveImg,
     color: "#783AFF",
   },
 ];
@@ -254,7 +260,8 @@ function Home() {
               title={item.title}
               text={item.text}
               meta={item.meta}
-              shot={item.shot}
+              link={item.link}
+              image={item.image}
               color={item.color}
               index={i}
             />
