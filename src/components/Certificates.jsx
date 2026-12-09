@@ -65,7 +65,10 @@ function Certificates() {
                 type="button"
                 className="ftab"
                 aria-pressed={i === cert}
-                style={{ "--k": item.color }}
+                style={{
+                  "--k": item.color,
+                  zIndex: i === cert ? 50 : certificates.length - i,
+                }}
                 onClick={(event) => openCert(i, event)}
               >
                 {item.label}
