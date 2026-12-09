@@ -1055,13 +1055,13 @@
   animation:
     pcome0 var(--t) var(--d) cubic-bezier(0.25, 0.7, 0.25, 1) backwards,
     pswirl0 var(--t) var(--d) cubic-bezier(0.3, 0, 0.3, 1) backwards,
-    pidle var(--w) calc(var(--d) + var(--t)) ease-in-out infinite alternate;
+    pidle var(--tw) calc(var(--d) + var(--t)) ease-in-out infinite alternate;
 }
 .pdot.pf1 {
   animation:
     pcome1 var(--t) var(--d) cubic-bezier(0.25, 0.7, 0.25, 1) backwards,
     pswirl1 var(--t) var(--d) cubic-bezier(0.3, 0, 0.3, 1) backwards,
-    pidle var(--w) calc(var(--d) + var(--t)) ease-in-out infinite alternate;
+    pidle var(--tw) calc(var(--d) + var(--t)) ease-in-out infinite alternate;
 }
 @keyframes pidle {
   0% {
