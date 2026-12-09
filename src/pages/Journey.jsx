@@ -40,10 +40,10 @@ const stops = [
     ],
   },
   {
-    when: "FROM MAY 2024",
+    when: "MAY 2024 TO AUG 2025",
     title: "Algonquin College",
     lines: [
-      "I took up Computer Programming: Java, SQL, operating systems and web programming. [CONFIRM STATUS]",
+      "I completed a postgraduate diploma in Computer Programming: Java, SQL, operating systems and web programming.",
     ],
   },
   {
@@ -52,16 +52,11 @@ const stops = [
     lines: ["I create reflections on the challenges faced by youth, through an Islamic perspective."],
   },
   {
-    when: "[CONFIRM START DATE]",
+    when: "APR 2026 TO PRESENT",
     title: "Nyvian",
     lines: [
       "As Founder and Product Engineer, I work on system design, architecture and frontend with React and TypeScript.",
     ],
-  },
-  {
-    when: "[SCHOOL AND DATES]",
-    title: "Master's in Computer Science",
-    lines: ["[YOUR WORDS ABOUT YOUR MASTER'S]"],
   },
   {
     when: "NOW",
@@ -93,9 +88,11 @@ function Stop({ stop, side, color }) {
 
     const observer = new IntersectionObserver(
       (entries) => {
-        if (entries[0].isIntersecting) {
+        const entry = entries[0];
+        if (entry.isIntersecting) {
           setSeen(true);
-          observer.disconnect();
+        } else if (entry.boundingClientRect.top > 0) {
+          setSeen(false);
         }
       },
       { rootMargin: "0px 0px -22% 0px" }
@@ -137,38 +134,6 @@ function Stop({ stop, side, color }) {
   );
 }
 
-const thinking = [
-  { title: "Say no", color: "#783AFF", lines: ["Good product judgment is as much about restraint as creativity."] },
-  { title: "Ship and learn", color: "#4263FF", lines: ["Small teams can often outlearn bigger ones."] },
-  { title: "Leave room", color: "#FF72C6", lines: ["Good architecture makes future changes less painful."] },
-];
-
-const credentials = [
-  {
-    title: "Certifications",
-    color: "#783AFF",
-    lines: [
-      "Software Testing Foundations: Testing throughout the SDLC (LinkedIn, 2025)",
-      "Google Certifications (Programming Hub, 2022)",
-    ],
-    note: "[ADD THE OTHER TWO]",
-  },
-  {
-    title: "Skills",
-    color: "#4263FF",
-    lines: [
-      "React, React Native, JavaScript, TypeScript, Node.js, Supabase, PostgreSQL, Unity, C#, XR, UI and UX",
-    ],
-  },
-  {
-    title: "Practice",
-    color: "#FF72C6",
-    href: "https://leetcode.com/u/2tuwIbxVUd/",
-    lines: ["Problem solving on LeetCode."],
-    note: "OPEN PROFILE",
-  },
-];
-
 const contact = [
   { label: "Email me", href: "mailto:subeenkalania.work@gmail.com" },
   { label: "LinkedIn", href: "https://www.linkedin.com/in/subeen-kalania" },
@@ -178,46 +143,6 @@ const contact = [
 
 const linkClass =
   "text-lavender hover:text-pink focus-visible:outline-[3px] focus-visible:outline-offset-[3px] focus-visible:outline-pink";
-
-function Card({ title, href, lines, note, color }) {
-  return (
-    <article className="card" style={{ "--k": color }}>
-      <h3 className="m-0 break-words text-[clamp(19px,2vw,26px)] font-normal">
-        {href ? (
-          <a href={href} className={linkClass}>
-            {title}
-          </a>
-        ) : (
-          title
-        )}
-      </h3>
-      {lines.map((line, i) => (
-        <p key={i} className="m-0 leading-relaxed text-lavender">
-          {line}
-        </p>
-      ))}
-      {note && (
-        <p className="m-0 font-mono text-[13px] leading-[1.7] tracking-[0.06em]">{note}</p>
-      )}
-    </article>
-  );
-}
-
-function CardSection({ title, cards, min }) {
-  return (
-    <section className="rise relative flex flex-col gap-5" style={{ animationDelay: "0.6s" }}>
-      <h2 className="sec-title">{title}</h2>
-      <div
-        className="grid gap-5"
-        style={{ gridTemplateColumns: `repeat(auto-fill, minmax(min(${min}px, 100%), 1fr))` }}
-      >
-        {cards.map((card) => (
-          <Card key={card.title} {...card} />
-        ))}
-      </div>
-    </section>
-  );
-}
 
 function Journey() {
   return (
@@ -247,9 +172,6 @@ function Journey() {
           />
         ))}
       </ol>
-
-      <CardSection title="How I think" cards={thinking} min={260} />
-      <CardSection title="Certifications and skills" cards={credentials} min={320} />
 
       <section className="rise relative flex flex-col gap-5" style={{ animationDelay: "0.6s" }}>
         <h2 className="sec-title">Say hello</h2>
