@@ -1,3 +1,5 @@
+import { useState, useRef, useEffect } from "react";
+
 const stops = [
   {
     when: "HELLO",
@@ -78,6 +80,63 @@ const wavePath = {
   right: "M50 0 C50 20 92 25 92 50 C92 75 50 80 50 100",
 };
 
+const prefersCalm = () =>
+  window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+function Stop({ stop, side, color }) {
+  const ref = useRef(null);
+  const [armed, setArmed] = useState(false);
+  const [seen, setSeen] = useState(false);
+
+  useEffect(() => {
+    if (prefersCalm() || !window.IntersectionObserver) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries[0].isIntersecting) {
+          setSeen(true);
+          observer.disconnect();
+        }
+      },
+      { rootMargin: "0px 0px -22% 0px" }
+    );
+
+    setArmed(true);
+    observer.observe(ref.current);
+    return () => observer.disconnect();
+  }, []);
+
+  return (
+    <li
+      ref={ref}
+      className={`stop ${side}${armed ? " armed" : ""}${seen ? " seen" : ""}`}
+      style={{ "--c": color }}
+    >
+      <div className="wave" aria-hidden="true">
+        <svg viewBox="0 0 100 100" preserveAspectRatio="none">
+          <path className="halo" d={wavePath[side]} />
+          <path className="line" d={wavePath[side]} />
+        </svg>
+        <span className="node" style={{ left: side === "left" ? "8%" : "92%" }} />
+      </div>
+
+      <div className="talk">
+        <span className="say when" style={{ transitionDelay: "0.15s" }}>
+          {stop.when}
+        </span>
+        <h2 className="say" style={{ transitionDelay: "0.3s" }}>
+          {stop.title}
+        </h2>
+        {stop.lines.map((line, j) => (
+          <p key={j} className="say" style={{ transitionDelay: `${0.45 + j * 0.55}s` }}>
+            {line}
+          </p>
+        ))}
+      </div>
+    </li>
+  );
+}
+
 function Journey() {
   return (
     <main className="relative z-10 flex flex-col gap-14 px-10 pb-16 pt-6 lg:px-16">
@@ -97,38 +156,14 @@ function Journey() {
       </header>
 
       <ol className="trail" aria-label="My path so far">
-        {stops.map((stop, i) => {
-          const side = i % 2 === 0 ? "left" : "right";
-          return (
-            <li
-              key={stop.title}
-              className={`stop ${side}`}
-              style={{ "--c": colors[i % 3] }}
-            >
-              <div className="wave" aria-hidden="true">
-                <svg viewBox="0 0 100 100" preserveAspectRatio="none">
-                  <path className="halo" d={wavePath[side]} />
-                  <path className="line" d={wavePath[side]} />
-                </svg>
-                <span className="node" style={{ left: side === "left" ? "8%" : "92%" }} />
-              </div>
-
-              <div className="talk">
-                <span className="say when" style={{ transitionDelay: "0.15s" }}>
-                  {stop.when}
-                </span>
-                <h2 className="say" style={{ transitionDelay: "0.3s" }}>
-                  {stop.title}
-                </h2>
-                {stop.lines.map((line, j) => (
-                  <p key={j} className="say" style={{ transitionDelay: `${0.45 + j * 0.55}s` }}>
-                    {line}
-                  </p>
-                ))}
-              </div>
-            </li>
-          );
-        })}
+        {stops.map((stop, i) => (
+          <Stop
+            key={stop.title}
+            stop={stop}
+            side={i % 2 === 0 ? "left" : "right"}
+            color={colors[i % 3]}
+          />
+        ))}
       </ol>
     </main>
   );

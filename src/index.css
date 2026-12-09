@@ -854,3 +854,19 @@
   .wave { grid-column: 1; }
   .left .talk, .right .talk { grid-column: 2; text-align: left; }
 }
+
+.say { transition: opacity 0.7s ease, translate 0.7s ease, filter 0.7s ease; }
+.wave svg { transition: clip-path 1.2s ease-in-out; }
+.node { transition: scale 0.5s 0.6s cubic-bezier(0.2, 1.8, 0.4, 1); }
+
+.armed .wave svg { clip-path: inset(-20px -40px 100% -40px); }
+.armed .node { scale: 0; }
+.armed .say { opacity: 0; translate: 0 22px; filter: blur(8px); }
+
+.armed.seen .wave svg { clip-path: inset(-20px -40px -20px -40px); }
+.armed.seen .node { scale: 1; }
+.armed.seen .say { opacity: 1; translate: 0 0; filter: blur(0); }
+
+@media (prefers-reduced-motion: reduce) {
+  .say, .node, .wave svg { transition: none; }
+}
