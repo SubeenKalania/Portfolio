@@ -137,6 +137,88 @@ function Stop({ stop, side, color }) {
   );
 }
 
+const thinking = [
+  { title: "Say no", color: "#783AFF", lines: ["Good product judgment is as much about restraint as creativity."] },
+  { title: "Ship and learn", color: "#4263FF", lines: ["Small teams can often outlearn bigger ones."] },
+  { title: "Leave room", color: "#FF72C6", lines: ["Good architecture makes future changes less painful."] },
+];
+
+const credentials = [
+  {
+    title: "Certifications",
+    color: "#783AFF",
+    lines: [
+      "Software Testing Foundations: Testing throughout the SDLC (LinkedIn, 2025)",
+      "Google Certifications (Programming Hub, 2022)",
+    ],
+    note: "[ADD THE OTHER TWO]",
+  },
+  {
+    title: "Skills",
+    color: "#4263FF",
+    lines: [
+      "React, React Native, JavaScript, TypeScript, Node.js, Supabase, PostgreSQL, Unity, C#, XR, UI and UX",
+    ],
+  },
+  {
+    title: "Practice",
+    color: "#FF72C6",
+    href: "https://leetcode.com/u/2tuwIbxVUd/",
+    lines: ["Problem solving on LeetCode."],
+    note: "OPEN PROFILE",
+  },
+];
+
+const contact = [
+  { label: "Email me", href: "mailto:subeenkalania.work@gmail.com" },
+  { label: "LinkedIn", href: "https://www.linkedin.com/in/subeen-kalania" },
+  { label: "GitHub", href: "https://github.com/SubeenKalania" },
+  { label: "LeetCode", href: "https://leetcode.com/u/2tuwIbxVUd/" },
+];
+
+const linkClass =
+  "text-lavender hover:text-pink focus-visible:outline-[3px] focus-visible:outline-offset-[3px] focus-visible:outline-pink";
+
+function Card({ title, href, lines, note, color }) {
+  return (
+    <article className="card" style={{ "--k": color }}>
+      <h3 className="m-0 break-words text-[clamp(19px,2vw,26px)] font-normal">
+        {href ? (
+          <a href={href} className={linkClass}>
+            {title}
+          </a>
+        ) : (
+          title
+        )}
+      </h3>
+      {lines.map((line, i) => (
+        <p key={i} className="m-0 leading-relaxed text-lavender">
+          {line}
+        </p>
+      ))}
+      {note && (
+        <p className="m-0 font-mono text-[13px] leading-[1.7] tracking-[0.06em]">{note}</p>
+      )}
+    </article>
+  );
+}
+
+function CardSection({ title, cards, min }) {
+  return (
+    <section className="rise relative flex flex-col gap-5" style={{ animationDelay: "0.6s" }}>
+      <h2 className="sec-title">{title}</h2>
+      <div
+        className="grid gap-5"
+        style={{ gridTemplateColumns: `repeat(auto-fill, minmax(min(${min}px, 100%), 1fr))` }}
+      >
+        {cards.map((card) => (
+          <Card key={card.title} {...card} />
+        ))}
+      </div>
+    </section>
+  );
+}
+
 function Journey() {
   return (
     <main className="relative z-10 flex flex-col gap-14 px-10 pb-16 pt-6 lg:px-16">
@@ -165,6 +247,20 @@ function Journey() {
           />
         ))}
       </ol>
+
+      <CardSection title="How I think" cards={thinking} min={260} />
+      <CardSection title="Certifications and skills" cards={credentials} min={320} />
+
+      <section className="rise relative flex flex-col gap-5" style={{ animationDelay: "0.6s" }}>
+        <h2 className="sec-title">Say hello</h2>
+        <p className="m-0 flex flex-wrap gap-6 text-xl">
+          {contact.map((item) => (
+            <a key={item.label} href={item.href} className={linkClass}>
+              {item.label}
+            </a>
+          ))}
+        </p>
+      </section>
     </main>
   );
 }
