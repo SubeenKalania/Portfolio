@@ -33,16 +33,18 @@ const burstSparks = Array.from({ length: 14 }, (item, i) => {
 
 const headline = [
   { word: "Hi," },
-  { word: "I'm" },
+  { word: "I’m" },
   { word: "Subeen," },
   { word: "a" },
   { word: "creative", highlight: true },
-  { word: "full" },
-  { word: "stack" },
-  { word: "developer" },
+  { word: "software", highlight: true },
+  { word: "engineer", highlight: true },
   { word: "building" },
-  { word: "AI", highlight: true },
-  { word: "products.", highlight: true },
+  { word: "intelligent" },
+  { word: "products" },
+  { word: "and" },
+  { word: "immersive", highlight: true },
+  { word: "experiences.", highlight: true },
 ];
 
 const shipped = [
@@ -215,7 +217,7 @@ function Home() {
           Open to work · Ottawa, ON · on site / hybrid / remote
         </p>
 
-        <h1 className="head m-0 text-[clamp(34px,4.7vw,70px)] font-light leading-[1.1] tracking-[-0.02em]">
+        <h1 className="head m-0 text-[clamp(28px,calc(4.7vw-15px),55px)] font-light leading-[1.1] tracking-[-0.02em]">
           {headline.map((item, i) => (
             <span
               key={i}

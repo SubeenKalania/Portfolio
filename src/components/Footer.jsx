@@ -19,8 +19,7 @@ const prefersCalm = () =>
 function Footer() {
   const ref = useRef(null);
   const [lit, setLit] = useState(false);
-  const [copied, setCopied] = useState(false);
-
+  
   useEffect(() => {
     if (prefersCalm() || !window.IntersectionObserver) {
       setLit(true);
@@ -45,16 +44,6 @@ function Footer() {
     const box = ref.current.getBoundingClientRect();
     ref.current.style.setProperty("--mx", `${event.clientX - box.left}px`);
     ref.current.style.setProperty("--my", `${event.clientY - box.top}px`);
-  };
-
-  const copyEmail = async () => {
-    try {
-      await navigator.clipboard.writeText(email);
-      setCopied(true);
-      setTimeout(() => setCopied(false), 2000);
-    } catch (error) {
-      window.location.href = `mailto:${email}`;
-    }
   };
 
   const toTop = () => {
@@ -137,12 +126,13 @@ function Footer() {
               >
                 LinkedIn <span aria-hidden="true">↗</span>
               </a>
-              <button type="button" className="ft-btn" onClick={copyEmail}>
-                {copied ? "Copied" : "Copy email"}
-              </button>
-              <span className="sr-only" role="status">
-                {copied ? "Email copied to clipboard" : ""}
-              </span>
+              <a
+                href="/SubeenKalania_Resume.pdf"
+                download="Subeen_Kalania_Resume.pdf"
+                className="ft-btn"
+              >
+                Download my resume <span aria-hidden="true">↓</span>
+              </a>
             </div>
           </div>
 

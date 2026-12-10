@@ -86,15 +86,20 @@ function Projects() {
           {current.meta && (
             <span className="font-mono text-[13px] tracking-[0.06em]">{current.meta}</span>
           )}
-          {current.link && (
-            <a
-              href={current.link}
-              target="_blank"
-              rel="noreferrer"
-              className="font-mono text-[13px] text-pink underline-offset-4 hover:underline"
-            >
-              {current.linkLabel}
-            </a>
+          {current.links && (
+            <div className="flex flex-wrap gap-x-6 gap-y-2">
+              {current.links.map((link) => (
+                <a
+                  key={link.href}
+                  href={link.href}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="font-mono text-[13px] text-pink underline-offset-4 hover:underline"
+                >
+                  {link.label}
+                </a>
+              ))}
+            </div>
           )}
         </div>
       </div>

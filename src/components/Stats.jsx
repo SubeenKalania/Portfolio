@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react";
 
 const stats = [
   { value: 3, prefix: "", suffix: "+", label: "years building full stack and XR products", color: "#FF72C6" },
-  { value: 1, prefix: "", suffix: "M+", label: "installs on Road Ready VR, a Meta Quest game I helped ship", color: "#783AFF" },
+  { value: 1.2, decimals: 1, prefix: "", suffix: "M+", label: "installs on Road Ready VR, a Meta Quest game I helped ship", color: "#783AFF" },
   { value: 45, prefix: "#", suffix: "", label: "Road Ready VR on VRDB's Most Popular VR Apps", color: "#4263FF" },
 ];
 
