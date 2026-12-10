@@ -1359,9 +1359,10 @@
 .cabinet {
   --c: #783aff;
   display: grid;
-  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
-  gap: 44px;
-  align-items: stretch;
+  grid-template-columns: minmax(0, 700px) minmax(0, 580px);
+  justify-content: space-between;
+  gap: 48px;
+  align-items: start;
 }
 .folder {
   position: relative;
@@ -1497,7 +1498,7 @@
 .vempty {
   box-sizing: border-box;
   width: 100%;
-  align-self: stretch;
+  aspect-ratio: 1;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -1561,7 +1562,7 @@
   padding: 0 4px;
 }
 .cscan {
-  aspect-ratio: 1.414;
+  aspect-ratio: 1;
   display: grid;
   place-items: center;
   overflow: hidden;
