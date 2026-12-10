@@ -1,4 +1,4 @@
-import { BrowserRouter, Routes, Route } from "react-router";
+import { BrowserRouter, Routes, Route, Navigate } from "react-router";
 import Navbar from "./components/Navbar";
 import Home from "./pages/Home";
 import Work from "./pages/Work";
@@ -21,6 +21,9 @@ function App() {
           <Route path="/" element={<Home />} />
           <Route path="/work" element={<Work />} />
           <Route path="/journey" element={<Journey />} />
+          <Route path="/projects" element={<Navigate to="/work" replace />} />
+          <Route path="/about" element={<Navigate to="/journey" replace />} />
+          <Route path="/contact" element={<Navigate to="/journey" replace />} />
         </Routes>
       </div>
     </BrowserRouter>

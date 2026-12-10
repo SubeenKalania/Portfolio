@@ -35,7 +35,7 @@ const stops = [
     when: "MILESTONE",
     title: "Road Ready VR",
     lines: [
-      "The studio announced more than 1M lifetime installs on Meta Quest. [CONFIRM FIGURE]",
+      "The studio announced more than 1M lifetime installs on Meta Quest.",
       "It reached number 45 on VRDB's Most Popular VR Apps chart at the time of my post.",
     ],
   },
@@ -55,7 +55,7 @@ const stops = [
     when: "APR 2026 TO PRESENT",
     title: "Nyvian",
     lines: [
-      "As Founder and Product Engineer, I work on system design, architecture and frontend with React and TypeScript.",
+      "As a Full Stack Engineer, I work on system design, architecture and frontend with React and TypeScript.",
     ],
   },
   {

@@ -1,6 +1,5 @@
 import { useState, useRef, useEffect } from "react";
 import { Link } from "react-router";
-import { ResumeIcon } from "../components/icons";
 import SkillsWheel from "../components/SkillsWheel";
 import Polaroid from "../components/Polaroid";
 import seekerImg from "../assets/games/seeker-vr.jpg";
@@ -8,7 +7,7 @@ import roadReadyImg from "../assets/games/road-ready-vr.jpg";
 import stillAliveImg from "../assets/games/still-alive-vr.jpg";
 
 const facts = [
-  "I am Founder and Product Engineer at Nyvian.",
+  "I am Full Stack Engineer at Nyvian.",
   "I am Creative Director at Fake Souls.",
   "I am based in Ottawa, Canada.",
   "My computer science bachelor finished at 9.5 CGPA.",
@@ -236,10 +235,6 @@ function Home() {
           <Link to="/work" className="cta cta1">
             See my work
           </Link>
-          <button type="button" className="cta cta2">
-            <ResumeIcon className="h-5 w-5" />
-            Resume [ADD PDF]
-          </button>
         </div>
       </section>
 
