@@ -16,8 +16,8 @@ const facts = [
   "I have worked as a technical writer.",
 ];
 
-// Kept to the right edge so the catchable fireflies never sit on the headline text.
-const spots = [[90, 16], [95, 30], [88, 44], [96, 58], [91, 72], [86, 84]];
+// Spread over the whole screen, but never over the intro text on the left.
+const spots = [[52, 16], [80, 26], [48, 50], [90, 46], [66, 72], [76, 88]];
 
 const tileColors = ["#783AFF", "#4263FF", "#FF72C6", "#D9CAFF"];
 const sparkColors = ["#FF72C6", "#783AFF", "#4263FF", "#D9CAFF"];
@@ -218,7 +218,7 @@ function Home() {
           Open to work · Ottawa, ON · on site / hybrid / remote
         </p>
 
-        <h1 className="head m-0 text-[clamp(26px,3.5vw,46px)] font-light leading-[1.1] tracking-[-0.02em]">
+        <h1 className="head m-0 text-[clamp(22px,2.7vw,36px)] font-light leading-[1.1] tracking-[-0.02em]">
           {headline.map((item, i) => (
             <span
               key={i}

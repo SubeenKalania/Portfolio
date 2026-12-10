@@ -384,7 +384,10 @@
   position: relative;
   z-index: 10;
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(360px, 600px);
+  /* room kept on the right for the jar and the "Catch a firefly" note */
+  --gap-r: clamp(0px, calc((100vw - 1100px) * 0.33), 220px);
+  grid-template-columns: minmax(0, 640px) minmax(360px, calc(560px + var(--gap-r)));
+  justify-content: space-between;
   grid-template-areas:
     "badge deck"
     "head deck"
@@ -392,7 +395,7 @@
     "pos deck"
     "stats deck"
     "cta deck";
-  column-gap: 56px;
+  column-gap: clamp(56px, 7vw, 120px);
   row-gap: 34px;
   align-items: center;
   align-content: center;
@@ -436,7 +439,13 @@
   letter-spacing: 0.04em;
   color: #ff72c6;
 }
-.hgrid .ferris { grid-area: deck; }
+/* keep the whole intro on the left so there is air before the wheel */
+.hgrid .head,
+.hgrid .tech,
+.hgrid .pos,
+.hgrid .stats,
+.hgrid .cta-row { max-width: 640px; }
+.hgrid .ferris { grid-area: deck; margin-right: var(--gap-r); }
 .hgrid .cta-row { grid-area: cta; align-self: start; }
 
 @media (max-width: 980px) {
@@ -1352,7 +1361,7 @@
   display: grid;
   grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
   gap: 44px;
-  align-items: start;
+  align-items: stretch;
 }
 .folder {
   position: relative;
@@ -1432,6 +1441,7 @@
 .fbody {
   position: relative;
   z-index: 1;
+  flex: 1;
   min-height: 290px;
   box-sizing: border-box;
   padding: 28px;
@@ -1487,8 +1497,7 @@
 .vempty {
   box-sizing: border-box;
   width: 100%;
-  aspect-ratio: 1.414;
-  max-height: 360px;
+  align-self: stretch;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -2243,7 +2252,7 @@
   to { background-position: -100% 0; }
 }
 
-.ft-body { position: relative; display: flex; flex-direction: column; gap: 22px; max-width: 760px; }
+.ft-body { position: relative; display: flex; flex-direction: column; gap: 22px; }
 .ft-title {
   margin: 0;
   font-size: clamp(36px, 5.2vw, 76px);
@@ -2297,12 +2306,16 @@
 }
 .ft.lit .ft-text, .ft.lit .ft-row { opacity: 1; translate: 0 0; }
 
+@media (min-width: 1000px) {
+  .ft-row { flex-wrap: nowrap; }
+}
 .ft-btn {
   display: inline-flex;
   align-items: center;
   gap: 6px;
   min-height: 48px;
-  padding: 0 22px;
+  padding: 0 clamp(14px, 1.4vw, 22px);
+  white-space: nowrap;
   border: 1px solid rgba(217, 202, 255, 0.28);
   border-radius: 999px;
   background: rgba(18, 18, 26, 0.7);

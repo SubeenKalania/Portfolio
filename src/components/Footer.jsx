@@ -136,12 +136,8 @@ function Footer() {
             </div>
           </div>
 
-          <div className="ft-giant" aria-hidden="true">
-            SUBEEN KALANIA
-          </div>
-
           <div className="ft-base">
-            <span>© {new Date().getFullYear()} Subeen Kalania, Ottawa, Canada</span>
+            <span>© {new Date().getFullYear()} · Ottawa, Canada</span>
             <button type="button" className="ft-top" onClick={toTop}>
               Back to top <span aria-hidden="true">↑</span>
             </button>
