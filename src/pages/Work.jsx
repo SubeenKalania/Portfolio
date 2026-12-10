@@ -1,4 +1,5 @@
 import Projects from "../components/Projects";
+import Constellation from "../components/Constellation";
 import Certificates from "../components/Certificates";
 
 // Small glowing dots that drift around the heading.
@@ -37,6 +38,7 @@ function Work() {
       </header>
 
       <Projects />
+      <Constellation />
       <Certificates />
     </div>
   );

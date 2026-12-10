@@ -6,7 +6,10 @@ export const projects = [
     title: "FareTrack",
     text: "A flight price tracker built with React, Vite and Tailwind.",
     meta: "",
-    links: [{ label: "View code", href: "https://github.com/SubeenKalania/FareTrack-web" }],
+    links: [
+      { label: "Live site", href: "https://faretrack-xi.vercel.app/" },
+      { label: "View code", href: "https://github.com/SubeenKalania/FareTrack-web" },
+    ],
     shape: [
       [[50,8],[55,16],[55,38],[92,60],[92,68],[55,56],[55,76],[66,86],[66,92],[50,87],[34,92],[34,86],[45,76],[45,56],[8,68],[8,60],[45,38],[45,16],[50,8]],
     ],
@@ -43,10 +46,7 @@ export const projects = [
     title: "This portfolio",
     text: "A site built in React and Tailwind, with fireflies to catch.",
     meta: "",
-    links: [
-      { label: "Live site", href: "https://subeenkalania.vercel.app" },
-      { label: "View code", href: "https://github.com/SubeenKalania/Portfolio" },
-    ],
+    links: [{ label: "Live site", href: "https://subeenkalania.vercel.app" }],
     shape: [
       [[10,18],[90,18],[90,80],[10,80],[10,18]],
       [[10,32],[90,32]],

@@ -19,7 +19,7 @@ const navlinks = [
   { name: "GitHub", href: "https://github.com/SubeenKalania", icon: GithubIcon, length: 72, color: "#783AFF" },
   { name: "LinkedIn", href: "https://www.linkedin.com/in/subeen-kalania", icon: LinkedinIcon, length: 130, color: "#4263FF" },
   { name: "Email", href: "mailto:subeenkalania.work@gmail.com", icon: MailIcon, length: 65, color: "#FF72C6" },
-  { name: "Resume", href: "#", icon: ResumeIcon, length: 86, color: "#783AFF" },
+  { name: "Resume", href: "/SubeenKalania_Resume.pdf", icon: ResumeIcon, length: 86, color: "#783AFF" },
 ];
 
 const firstName = "SUBEEN";
