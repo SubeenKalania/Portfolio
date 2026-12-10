@@ -2,6 +2,7 @@ import { useState, useRef, useEffect } from "react";
 import { Link } from "react-router";
 import SkillsWheel from "../components/SkillsWheel";
 import Polaroid from "../components/Polaroid";
+import Stats from "../components/Stats";
 import seekerImg from "../assets/games/seeker-vr.jpg";
 import roadReadyImg from "../assets/games/road-ready-vr.jpg";
 import stillAliveImg from "../assets/games/still-alive-vr.jpg";
@@ -209,6 +210,11 @@ function Home() {
   return (
     <>
       <section className="hgrid px-10 pb-72 pt-10 lg:px-16">
+        <p className="rise badge" style={{ animationDelay: "0.4s" }}>
+          <span className="badge-dot" aria-hidden="true" />
+          Open to work · Ottawa, ON · on site / hybrid / remote
+        </p>
+
         <h1 className="head m-0 text-[clamp(34px,4.7vw,70px)] font-light leading-[1.1] tracking-[-0.02em]">
           {headline.map((item, i) => (
             <span
@@ -221,13 +227,21 @@ function Home() {
           ))}
         </h1>
 
+        <p className="rise tech" style={{ animationDelay: "1.9s" }}>
+          Unity · C# · React · TypeScript · Node.js
+        </p>
+
         <p
           className="rise pos m-0 text-[clamp(14px,1.25vw,17px)] leading-relaxed text-lavender"
           style={{ animationDelay: "2.1s" }}
         >
-          Currently full stack developer at <b className="co">Nyvian</b> and
-          Creative Director at <b className="co2">Fake Souls</b>.
+          Ottawa based Full Stack Engineer at <b className="co">Nyvian</b> and
+          Creative Director at <b className="co2">Fake Souls</b>. I build full stack
+          and XR products, from interactive systems and UI/UX to AI features, and I
+          ship them under real production deadlines.
         </p>
+
+        <Stats delay={2300} />
 
         <SkillsWheel />
 

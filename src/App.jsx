@@ -7,6 +7,7 @@ import Fireflies from "./components/Firefiles";
 import Trail from "./components/Trail";
 import Portal from "./components/Portal";
 import ClickBurst from "./components/ClickBurst";
+import Footer from "./components/Footer";
 
 function App() {
   return (
@@ -25,6 +26,7 @@ function App() {
           <Route path="/about" element={<Navigate to="/journey" replace />} />
           <Route path="/contact" element={<Navigate to="/journey" replace />} />
         </Routes>
+        <Footer />
       </div>
     </BrowserRouter>
   );
